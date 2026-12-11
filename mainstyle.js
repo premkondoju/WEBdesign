@@ -13,6 +13,12 @@ const cartTab = document.querySelector('.cart-tab');
 const closeBtn = document.querySelector('.close-btn');
 const cardList = document.querySelector('.card-list');
 const cartList = document.querySelector('.cart-list');
+const hamburger = document.querySelector('.hamburger');
+const mobileMenu = document.querySelector('.mobile-menu');
+const checkoutBtn = document.querySelector('.checkout-btn');
+const newsletterForm = document.querySelector('.input-container');
+const emailInput = document.querySelector('#email');
+
 
 cartIcons.forEach((cartIcon) => {
   cartIcon.addEventListener('click', (event) => {
@@ -24,6 +30,42 @@ cartIcons.forEach((cartIcon) => {
 closeBtn?.addEventListener('click', (event) => {
   event.preventDefault();
   cartTab?.classList.remove('cart-tab-active');
+});
+
+hamburger?.addEventListener('click', () => {
+  const isOpen = mobileMenu?.classList.toggle('mobile-menu-active');
+  hamburger.setAttribute('aria-expanded', String(Boolean(isOpen)));
+  hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+});
+
+mobileMenu?.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('mobile-menu-active');
+    hamburger?.setAttribute('aria-expanded', 'false');
+  });
+});
+
+checkoutBtn?.addEventListener('click', (event) => {
+  event.preventDefault();
+  if (cartProduct.length === 0) {
+    alert('Your cart is empty.');
+    return;
+  }
+  alert(`Checkout ready! Your total is ${document.querySelector('.cart-total')?.textContent ?? '₹0.00'}.`);
+});
+
+newsletterForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+});
+
+document.querySelector('.input-container .btn')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  if (!emailInput?.checkValidity()) {
+    emailInput?.reportValidity();
+    return;
+  }
+  alert(`Thanks! Updates will be sent to ${emailInput.value}.`);
+  emailInput.value = '';
 });
 
 let productList = [];
@@ -119,6 +161,7 @@ const addToCart = (product) => {
       cartProduct = cartProduct.filter((item) => item.id !== cartEntry.id);
       cartItem.remove();
     } else {
+      cartItem.classList.add('slide-out');
       cartEntry.quantity--;
     }
     updateCart();
@@ -128,12 +171,17 @@ const addToCart = (product) => {
 };
 
 const initApp = () => {
-  fetch('products.json').then((response) => {
-    if (!response.ok) {
-      throw new Error(`Failed to load products: ${response.status}`);
-    }
-    return response.json();
-  })
+  if (!cardList) {
+    return;
+  }
+
+  fetch('products.json')
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`Failed to load products: ${response.status}`);
+      }
+      return response.json();
+    })
     .then((data) => {
       if (!Array.isArray(data)) {
         throw new Error('Product data must be an array');
@@ -141,6 +189,9 @@ const initApp = () => {
       productList = data;
       showCards();
     })
-    .catch((error) => console.error(error));
+    .catch((error) => {
+      console.error(error);
+      cardList.innerHTML = '<p class="para">Menu items could not be loaded. Please refresh the page.</p>';
+    });
 };
 initApp();

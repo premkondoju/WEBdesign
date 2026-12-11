@@ -19,6 +19,7 @@
 
 body {
     background-color: var(--eye-ball);
+    overflow-x: hidden;
 
 }
 
@@ -137,6 +138,9 @@ h3 {
     display: inline-block;
     padding: .7rem 1rem;
     background-color: var(--gold-finger);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
     border-radius: 1rem;
     font-size: 1.1rem;
     color: var(--lead);
@@ -176,10 +180,18 @@ h3 {
     font-size: 1.5rem;
     display: none;
     cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--lead);
 }
 
 .mobile-menu {
     display: none;
+}
+
+.mobile-menu-active {
+    left: 50%;
+    transform: translate(-50%);
 }
 
 
@@ -189,7 +201,7 @@ h3 {
 
 .hero-section {
     background: var(--eye-ball);
-    min-height: calc(100vh-14vh);
+    min-height: calc(100vh - 14vh);
 }
 
 .content,
@@ -254,6 +266,16 @@ p {
         rgba(0, 0, 0, 0.094) 8px 8px 8px inset;
 }
 
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    align-items: stretch;
+}
+
+.order-card {
+    min-width: 0;
+}
+
 .order-card img {
     width: 15rem;
     margin-top: 1rem;
@@ -279,7 +301,8 @@ h4 {
     background: var(--hint-yellow);
     position: fixed;
     inset: 0 -500px 0 auto;
-    width: 27rem;
+    width: min(27rem, calc(100vw - 1rem));
+    max-width: calc(100vw - 1rem);
     padding-block: 2rem;
     display: flex;
     flex-direction: column;
@@ -511,41 +534,39 @@ input[type="email"]:focus{
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Media Queries */
 
 @media screen and (max-width: 780px) {
 
     /*Header Styling*/
+    .wrapper {
+        padding: 1.25rem;
+    }
+
+    .p-top {
+        padding-top: 6rem;
+    }
+
+    .navbar {
+        min-height: auto;
+        flex-wrap: nowrap;
+    }
+
+    .navbar .logo {
+        flex: 0 1 160px;
+        width: 160px;
+    }
+
+    .navbar .logo img {
+        width: 160px !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .desktop-action {
+        gap: 1rem;
+    }
+
     .navlist,
     .desktop-action .btn {
         display: none;
@@ -562,7 +583,7 @@ input[type="email"]:focus{
         align-items: center;
         gap: 2rem;
         position: absolute;
-        top: 20%;
+        top: 5rem;
         left: -100%;
         transform: translate(-50%);
         width: 20rem;
@@ -581,6 +602,12 @@ input[type="email"]:focus{
         left: 50%;
         transform: translateX(-50%);
 
+    }
+
+    .mobile-menu > li:last-child {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
     }
 
     /*Sections Style*/
@@ -616,6 +643,78 @@ input[type="email"]:focus{
         font-size: 3.5rem;
     }
 
+    .app-container {
+        padding: 2rem;
+        gap: 2rem;
+    }
 
+    .cart-tab {
+        padding: 1.25rem;
+    }
+}
+
+@media screen and (max-width: 560px) {
+    h1 {
+        font-size: clamp(2.5rem, 12vw, 3.5rem);
+    }
+
+    h2,
+    .app-container .content h2 {
+        font-size: clamp(2.1rem, 9vw, 2.8rem);
+    }
+
+    .card-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+    }
+
+    .order-card {
+        padding: 0 .65rem .85rem;
+        border-radius: 1.25rem;
+    }
+
+    .order-card img {
+        width: 100% !important;
+        margin-top: .65rem;
+    }
+
+    .order-card h4 {
+        font-size: 1.1rem;
+    }
+
+    .order-card .price {
+        font-size: 1.1rem;
+    }
+
+    .order-card .btn {
+        padding: .6rem .45rem;
+        font-size: .95rem;
+    }
+
+    .app-container {
+        padding: 1.25rem;
+    }
+
+    .input-container {
+        gap: .5rem;
+        padding: .5rem;
+    }
+
+    input[type="email"] {
+        min-width: 0;
+        height: 3rem;
+        font-size: 1rem;
+    }
+
+    .input-container .btn {
+        padding: .65rem;
+        font-size: .95rem;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .card-list {
+        grid-template-columns: 1fr;
+    }
 
 }

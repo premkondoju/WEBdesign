@@ -1,21 +1,21 @@
 [
   {
     "id": 1,
+    "name": "Chicken Dum Biryani",
+    "price": "₹199",
+    "image": "images/chickenbiryani.png"
+  },
+  {
+    "id": 2,
     "name": "Roasted Chicken Burger",
     "price": "₹199",
     "image": "images/burger.png"
   },
   {
-    "id": 2,
-    "name": "Chicken Biryani",
-    "price": "₹179",
-    "image": "images/chickenbiryani.png"
-  },
-  {
     "id": 3,
-    "name": "Chicken Roll",
+    "name": "Cheesy Lasagna",
     "price": "₹149",
-    "image": "images/chicken-roll.png"
+    "image": "images/lasagna.png"
   },
   {
     "id": 4,
@@ -25,8 +25,26 @@
   },
   {
     "id": 5,
-    "name":"Chicken Pizaa",
-    "price": "₹199",
+    "name": "Chicken Pizza",
+    "price": "₹179",
     "image":"images/pizza.png"
+  },
+  {
+    "id": 6,
+    "name":"Chicken Sandwich",
+    "price": "₹149",
+    "image":"images/sandwich.png"
+  },
+  {
+    "id": 7,
+    "name":"Chicken Spaghetti",
+    "price": "₹149",
+    "image":"images/spaghetti.png"
+  },
+  {
+    "id": 8,
+    "name":"Chicken Spring Roll",
+    "price": "₹199",
+    "image":"images/spring-roll.png"
   }
 ]

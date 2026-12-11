@@ -23,7 +23,7 @@
 
     <header>
       <nav class="navbar flex between wrapper">
-        <a href="#" class="logo">
+        <a href="#home" class="logo" aria-label="XploreFoodie home">
           <img
             src="newlogoxplorefood.png"
             alt="XploreFoodie"
@@ -39,19 +39,19 @@
         <!--Desktop Menu-->
         <ul class="navlist flex gap-3">
           <li>
-            <a href="#">Home</a>
+            <a href="#home">Home</a>
           </li>
           <li>
-            <a href="#">Menu</a>
+            <a href="#menu">Menu</a>
           </li>
           <li>
-            <a href="#">Services</a>
+            <a href="#services">Services</a>
           </li>
           <li>
-            <a href="#">About Us</a>
+            <a href="#about">About Us</a>
           </li>
           <li>
-            <a href="#">Contacts</a>
+            <a href="#contact">Contacts</a>
           </li>
         </ul>
 
@@ -71,26 +71,26 @@
             <i class="fa-solid fa-user-plus"></i>
           </a>
 
-          <a href="#" class="hamburger">
+          <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
-          </a>
+          </button>
         </div>
         <!-- Mobile Menu -->
         <ul class="mobile-menu">
           <li>
-            <a href="#">Home</a>
+            <a href="#home">Home</a>
           </li>
           <li>
-            <a href="#">Menu</a>
+            <a href="#menu">Menu</a>
           </li>
           <li>
-            <a href="#">Services</a>
+            <a href="#services">Services</a>
           </li>
           <li>
-            <a href="#">About Us</a>
+            <a href="#about">About Us</a>
           </li>
           <li>
-            <a href="#">Contacts</a>
+            <a href="#contact">Contacts</a>
           </li>
           <li>
             <a href="#" class="cart-icon">
@@ -107,7 +107,7 @@
     </header>
     <!-- Selection Bar -->
     <main>
-      <section>
+      <section id="home">
         <div class="hero-section flex wrapper gap-4">
           <div class="content">
             <h1>
@@ -142,7 +142,7 @@
         </div>
       </section>
 
-      <section>
+      <section id="services">
         <div class="wrapper p-top">
           <div class="text-center">
             <h5>Our Services</h5>
@@ -174,21 +174,13 @@
         </div>
       </section>
 
-      <section>
+      <section id="menu">
         <div class="wrapper p-top">
           <div class="text-center">
             <h5>Our Menu</h5>
             <h2>Most Popular</h2>
           </div>
-          <div class="card-list text-center flex mt-4 gap-2">
-                    <div class="order-card">
-                        <div class="card-image" >
-                            <img src="images/chickenbiryani.png" alt="" style="border-radius: 40px; width: 90%; height: auto;">
-                        </div>
-                        <h4>Chicken Dum Biryani</h4>
-                        <h4 class="price">₹199</h4>
-                        <a href="#" class="btn">Add to Cart</a>
-              </div>
+          <div class="card-list text-center flex mt-4 gap-2"></div>
 
           <!--CART Tab--> 
 
@@ -197,28 +189,7 @@
             <h3>Your Cart</h3>
 
 
-            <div class="cart-list">
-              <!-- <div class="item">
-                <div class="item-image">
-                  <img src="images/burger.png">
-                </div>
-                <div>
-                  <h4>Roasted Chicken Burger</h4>
-                  <h4 class="item-total">₹199.00</h4>
-                </div>
-                <div class="flex">
-                  <a href="#" class="quantity-btn">
-                    <i class="fa-solid fa-minus"></i>
-                  </a>
-                  <h4 class="quantity-value">1</h4>
-                  <a href="#" class="quantity-btn">
-                    <i class="fa-solid fa-plus"></i>
-                  </a>
-                </div>
-              </div>
-               -->
-
-            </div>
+            <div class="cart-list"></div>
 
             <div class="total-container">
               <h4>Total</h4>
@@ -228,7 +199,7 @@
             
             <div class="btn-container flex gap-2">
               <a href="#" class="btn close-btn">Close</a>
-              <a href="#" class="btn">Check Out</a>
+              <a href="#" class="btn checkout-btn">Check Out</a>
             </div>
 
           </div>
@@ -240,7 +211,7 @@
 
         </div>
       </section>
-      <section>
+      <section id="about">
         <div class="wrapper p-top flex gap-3">
           <div class="image-container">
             <img src="images/delivery-boy-with-phone.png" />
@@ -292,7 +263,7 @@
                     <p class="para">
                       Fresh ingredients, creative menu, and warm service make
                       this spot a hidden gem. Perfect for casual dinners or
-                      special nights out. Truly a Xplore Foddie's Paradise!.
+                      special nights out. Truly a Xplore Foodie's Paradise!
                     </p>
                   </div>
                   <div class="swiper-slide">
@@ -313,10 +284,9 @@
                     </div>
                     <p class="para">
                       Xplore Foodie serves delicious dishes, cozy ambiance, and
-                      exceptional service. A must visit for food lovers seeking
-                      for bold flavours and better for people who seeks multiple
-                      dishes in thier serves. Highly recommeneded every bite
-                      delights!.
+                      exceptional service. A must-visit for food lovers seeking
+                      bold flavours and great variety across every dish.
+                      Highly recommended - every bite delights!
                     </p>
                   </div>
                 </div>
@@ -333,7 +303,7 @@
           </div>
         </div>
       </section>
-      <section>
+      <section id="contact">
         <div class="wrapper p-top">
           <div class="app-container flex gap-3">
             <div class="image-container">
@@ -355,7 +325,7 @@
           </div>
         </div>
       </section>
-      <section>
+      <section id="subscribe">
         <div class="wrapper p-top">
           <div class="text-center">
             <h5>Our Subscribe</h5>
@@ -365,15 +335,16 @@
               below to get daily update and offers from us.
             </p>
 
-            <label class="input-container flex">
+            <label class="input-container flex" for="email">
               <input
                 type="email"
                 name="email"
                 id="email"
                 placeholder="Enter your Email Address"
                 autocomplete="off"
+                required
               />
-              <a href="#" class="btn">Subscribe</a>
+              <button type="button" class="btn subscribe-btn">Subscribe</button>
             </label>
           </div>
         </div>
@@ -462,7 +433,6 @@
             </ul>
           </div>
         </div>
-      </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
     <script src="mainstyle.js"></script>
